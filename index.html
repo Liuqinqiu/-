@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>无尽冬日玩家人格测试（新版）</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,"Microsoft YaHei";background:#1a1a2e;color:#f0f0f0;margin:0;padding:20px;line-height:1.6}
+.container{max-width:700px;margin:0 auto;background:#16213e;padding:25px;border-radius:12px}
+.title{text-align:center;font-size:24px;margin-bottom:10px;color:#ffcc00}
+.desc{text-align:center;color:#aaa;margin-bottom:30px}
+.question{display:none;margin-bottom:25px}
+.question.active{display:block}
+.question h3{margin-bottom:15px;color:#fff}
+.option{background:#0f3460;padding:12px 16px;border-radius:8px;margin-bottom:10px;cursor:pointer}
+.option:hover{background:#19456b}
+.result{display:none;text-align:center;padding:20px}
+.result h2{color:#ffcc00}
+.result .name{font-size:22px;margin:10px 0;color:#fff}
+.result .desc{color:#eee;margin:15px 0;font-size:16px}
+.btn{background:#ff4d94;color:#fff;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;margin-top:20px}
+.btn:hover{background:#ff3385}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="title">无尽冬日玩家人格测试（新版）</div>
+  <div class="desc">沙雕搞笑版 · 选最像你的一项，测出你的专属称号</div>
+
+  <!-- 题目区（共22题，每题对应4个不同结果，覆盖全部21个称号） -->
+  <div class="question active" data-q="1">
+    <h3>1. 被其他玩家掏了基地，你第一反应是？</h3>
+    <div class="option" data-type="RIP-ER">A. 算了算了，打不过，安息吧</div>
+    <div class="option" data-type="REVN">B. 记仇！连夜爆兵，追着他打半年</div>
+    <div class="option" data-type="MALO">C. 嘿嘿，又被掏了，乐死我了</div>
+    <div class="option" data-type="ZSSZ">D. 赶紧回盟装死，让盟友去擦屁股</div>
+  </div>
+
+  <div class="question" data-q="2">
+    <h3>2. 联盟群里聊得热火朝天，你通常？</h3>
+    <div class="option" data-type="RBT">A. 不说话，专心玩自己的，单机模式开启</div>
+    <div class="option" data-type="CPDD">B. 发“CPDD”，不管他们聊啥</div>
+    <div class="option" data-type="MOM">C. 主动解答萌新问题，分享攻略</div>
+    <div class="option" data-type="DINER">D. 潜水围观，默默吃群里的瓜</div>
+  </div>
+
+  <div class="question" data-q="3">
+    <h3>3. 游戏上线，你第一件事做什么？</h3>
+    <div class="option" data-type="ATM-ER">A. 先氪金，再给联盟发礼包、送军费</div>
+    <div class="option" data-type="FREE">B. 领完奖励就下线，多一秒不待</div>
+    <div class="option" data-type="LIVER">C. 开启肝帝模式，刷任务、练等级</div>
+    <div class="option" data-type="MISS">D. 一脸懵：什么？今天有活动？我没时间啊</div>
+  </div>
+
+  <div class="question" data-q="4">
+    <h3>4. 深夜凌晨，你还在游戏里做什么？</h3>
+    <div class="option" data-type="DARK">A. 掏炉子、撞矿，准备抢堡垒首战，医院兵待命</div>
+    <div class="option" data-type="WORK-ER">B. 刚下班，抓紧时间玩，工资全氪进去</div>
+    <div class="option" data-type="RBT">C. 默默练级，不打扰任何人</div>
+    <div class="option" data-type="LIVER">D. 肝任务，坚信肝能赢氪佬</div>
+  </div>
+
+  <div class="question" data-q="5">
+    <h3>5. 在世界频道发言，你最常说的是？</h3>
+    <div class="option" data-type="CPDD">A. CPDD，可甜可粘，速来</div>
+    <div class="option" data-type="SEXY">B. 哥哥~ 能给我点资源吗🥺</div>
+    <div class="option" data-type="RAPPER">C. 听我指挥！先打A点再绕后，稳赢！</div>
+    <div class="option" data-type="FISH-ER">D. 有没有人来钓鱼？或者有没有瓜吃？</div>
+  </div>
+
+  <div class="question" data-q="6">
+    <h3>6. 联盟组织国战，你会？</h3>
+    <div class="option" data-type="MISS">A. 什么国战？我不知道啊，没时间去</div>
+    <div class="option" data-type="PET">B. 跟紧大哥，大哥去哪我去哪，挨打有大哥罩</div>
+    <div class="option" data-type="RAPPER">C. 打字指挥半天，上战场就乱套，输了怪队友</div>
+    <div class="option" data-type="IDOT">D. 国战怎么打？我连兵工厂都不知道是什么</div>
+  </div>
+
+  <div class="question" data-q="7">
+    <h3>7. 看到盟里有萌新提问，你会？</h3>
+    <div class="option" data-type="MOM">A. 耐心讲解，从基础教起，分享攻略</div>
+    <div class="option" data-type="IDOT">B. 我也不知道啊，同问</div>
+    <div class="option" data-type="SEXY">C. 嗲声嗲气引导，让萌新给我送资源</div>
+    <div class="option" data-type="RBT">D. 无视，继续玩自己的单机</div>
+  </div>
+
+  <div class="question" data-q="8">
+    <h3>8. 游戏里有CP后，你会？</h3>
+    <div class="option" data-type="JOKER">A. 疯狂给CP冲礼包，最后发现自己是鱼塘鱼</div>
+    <div class="option" data-type="CPDD">B. 不管CP在不在，继续在世界DD新的</div>
+    <div class="option" data-type="ATM-ER">C. 给CP氪礼包，也给联盟送福利</div>
+    <div class="option" data-type="PET">D. 让CP当大哥，我跟着抱大腿</div>
+  </div>
+
+  <div class="question" data-q="9">
+    <h3>9. 你对氪金的态度是？</h3>
+    <div class="option" data-type="WORK-ER">A. 工资全拿来氪金，生活游戏两开花（bushi）</div>
+    <div class="option" data-type="ATM-ER">B. 零点必氪，上线就送福利</div>
+    <div class="option" data-type="FREE">C. 一分不氪，主打一个白嫖</div>
+    <div class="option" data-type="SON">D. 不氪，搞好关系继承大佬的号</div>
+  </div>
+
+  <div class="question" data-q="10">
+    <h3>10. 被人误会惹事，你会？</h3>
+    <div class="option" data-type="ZSSZ">A. 装死不解释，等着盟友擦屁股</div>
+    <div class="option" data-type="RAPPER">B. 嘴硬辩解，把锅甩给别人</div>
+    <div class="option" data-type="MALO">C. 嘿嘿一笑，无所谓，反正不亏</div>
+    <div class="option" data-type="REVN">D. 记仇，误会也要报复回去</div>
+  </div>
+
+  <div class="question" data-q="11">
+    <h3>11. 游戏里最爱的活动是？</h3>
+    <div class="option" data-type="DINER">A. 吃瓜！不管什么活动，瓜必须吃全</div>
+    <div class="option" data-type="FISH-ER">B. 钓鱼，或者在盟里到处钓鱼撩骚</div>
+    <div class="option" data-type="DARK">C. 凌晨偷资源、抢堡垒，主打一个偷袭</div>
+    <div class="option" data-type="LIVER">D. 所有能肝的活动，一个不落</div>
+  </div>
+
+  <div class="question" data-q="12">
+    <h3>12. 你在联盟里的定位是？</h3>
+    <div class="option" data-type="MOM">A. 行走的攻略库，照顾所有盟友</div>
+    <div class="option" data-type="PET">B. 大哥的小跟班，抱大腿专业户</div>
+    <div class="option" data-type="MAST-ER">C. 幕后大哥，一言不发，小弟无数</div>
+    <div class="option" data-type="SON">D. 抱氪佬大腿，等着继承账号</div>
+  </div>
+
+  <div class="question" data-q="13">
+    <h3>13. 遇到打不过的玩家，你会？</h3>
+    <div class="option" data-type="RIP-ER">A. 认怂，打不过就安息</div>
+    <div class="option" data-type="PET">B. 找大哥帮忙，大哥罩我</div>
+    <div class="option" data-type="REVN">C. 记下来，等变强了报复</div>
+    <div class="option" data-type="MALO">D. 被打也开心，嘿嘿一笑就过去</div>
+  </div>
+
+  <div class="question" data-q="14">
+    <h3>14. 游戏时间怎么安排？</h3>
+    <div class="option" data-type="WORK-ER">A. 下班就玩，工资全氪，主打一个沉迷</div>
+    <div class="option" data-type="LIVER">B. 有空就肝，一分不氪靠肝赢</div>
+    <div class="option" data-type="FREE">C. 领完奖励就下线，佛系躺平</div>
+    <div class="option" data-type="MISS">A. 很少上线，什么活动都错过</div>
+  </div>
+
+  <div class="question" data-q="15">
+    <h3>15. 你最喜欢用什么语气在世界发言？</h3>
+    <div class="option" data-type="SEXY">A. 嗲妹/女装大佬语气，坑大哥资源</div>
+    <div class="option" data-type="RAPPER">B. 指挥语气，打字天花乱坠</div>
+    <div class="option" data-type="MALO">C. 搞笑语气，不管发生啥都嘿嘿笑</div>
+    <div class="option" data-type="CPDD">D. 只发CPDD，其他语气不常用</div>
+  </div>
+
+  <div class="question" data-q="16">
+    <h3>16. 盟里有纠纷，你会？</h3>
+    <div class="option" data-type="DINER">A. 围观吃瓜，不站队，只看热闹</div>
+    <div class="option" data-type="CPDD">B. 不管纠纷，继续CPDD</div>
+    <div class="option" data-type="MOM">C. 出面调解，安抚双方情绪</div>
+    <div class="option" data-type="RBT">D. 无视，继续玩自己的单机</div>
+  </div>
+
+  <div class="question" data-q="17">
+    <h3>17. 你对游戏里的资源态度是？</h3>
+    <div class="option" data-type="ATM-ER">A. 氪金买资源，然后送给联盟和队友</div>
+    <div class="option" data-type="SEXY">B. 装嗲坑大哥的资源，自己不花力气</div>
+    <div class="option" data-type="LIVER">C. 自己肝资源，一分一毫都珍惜</div>
+    <div class="option" data-type="FREE">D. 只领免费资源，不肝不氪</div>
+  </div>
+
+  <div class="question" data-q="18">
+    <h3>18. 被踢出联盟，你会？</h3>
+    <div class="option" data-type="IDOT">A. 一脸懵：为什么踢我？我做错啥了？</div>
+    <div class="option" data-type="REVN">B. 记仇，以后报复这个联盟</div>
+    <div class="option" data-type="RIP-ER">C. 算了，踢就踢，打不过也惹不起</div>
+    <div class="option" data-type="SON">D. 找个氪佬联盟，继续抱大腿</div>
+  </div>
+
+  <div class="question" data-q="19">
+    <h3>19. 你在游戏里的目标是？</h3>
+    <div class="option" data-type="MAST-ER">A. 成为幕后大哥，小弟绕王城一圈</div>
+    <div class="option" data-type="SON">B. 继承大佬账号，不氪也能当大佬</div>
+    <div class="option" data-type="CPDD">C. 找到心仪CP，其他无所谓</div>
+    <div class="option" data-type="LIVER">D. 靠肝闯出一片天，超越氪佬</div>
+  </div>
+
+  <div class="question" data-q="20">
+    <h3>20. 游戏里最让你开心的事是？</h3>
+    <div class="option" data-type="MALO">A. 被连掏8次，依然嘿嘿笑</div>
+    <div class="option" data-type="DINER">B. 吃到最新最全的瓜</div>
+    <div class="option" data-type="JOKER">C. 给CP送礼包（虽然是鱼塘鱼）</div>
+    <div class="option" data-type="FISH-ER">D. 钓鱼成功，撩到其他玩家</div>
+  </div>
+
+  <div class="question" data-q="21">
+    <h3>21. 面对游戏里的挑战（如堡垒战），你会？</h3>
+    <div class="option" data-type="DARK">A. 凌晨备战，医院兵待命，随时偷袭</div>
+    <div class="option" data-type="RAPPER">B. 打字指挥，上战场就乱套</div>
+    <div class="option" data-type="PET">C. 跟着大哥，大哥冲我就冲</div>
+    <div class="option" data-type="MISS">D. 没时间参加，算了算了</div>
+  </div>
+
+  <div class="question" data-q="22">
+    <h3>22. 你觉得自己在游戏里是？</h3>
+    <div class="option" data-type="IDOT">A. 啥也不懂，纯纯萌新</div>
+    <div class="option" data-type="JOKER">B. 被CP耍的小丑</div>
+    <div class="option" data-type="ZSSZ">C. 惹事就装死的万人嫌</div>
+    <div class="option" data-type="WORK-ER">D. 上班+氪金，苦命打工人</div>
+  </div>
+
+  <!-- 结果区（显示称号+描述） -->
+  <div class="result">
+    <h2>你的无尽冬日专属人格</h2>
+    <div class="name"></div>
+    <div class="desc"></div>
+    <button class="btn" onclick="location.reload()">再来一次</button>
+  </div>
+</div>
+
+<script>
+// 计分规则（对应所有缩写）
+let score = {
+  "RIP-ER":0, "RBT":0, "CPDD":0, "DARK":0, "ATM-ER":0, "SEXY":0, "MISS":0,
+  "WORK-ER":0, "MOM":0, "MALO":0, "IDOT":0, "DINER":0, "LIVER":0, "PET":0,
+  "REVN":0, "FREE":0, "JOKER":0, "ZSSZ":0, "FISH-ER":0, "MAST-ER":0, "SON":0, "RAPPER":0
+};
+// 称号+描述对应表（完全匹配你提供的内容）
+const personality = {
+  "RIP-ER": {name:"安息者", desc:"被人掏了就被人掏了吧，谁也打不过，只能安息了"},
+  "RBT": {name:"机器人", desc:"当单机游戏玩，不喜欢和盟友打成一片，只喜欢自己默默练级"},
+  "CPDD": {name:"处cp者", desc:"到处cpdd，不关心盟里纠纷和未来发展，只想cpdd"},
+  "DARK": {name:"黑暗者", desc:"凌晨三点掏炉子 ，四点撞矿，明天还得抢一个堡垒首战，什么？谁要揍我？我医院兵啊！"},
+  "ATM-ER": {name:"送钱者", desc:"零点就氪，上线就送联盟礼包，活动就发军费"},
+  "SEXY": {name:"尤物", desc:"女装大佬上线，嗲妹语气拿捏到位，专坑大哥牟取好处"},
+  "MISS": {name:"失踪者", desc:"不是？什么活动？什么时候啊？啊？我没时间啊，那算了不来了！"},
+  "WORK-ER": {name:"苦命者", desc:"生活除了上班就是玩无尽冬日，工资全拿来氪金"},
+  "MOM": {name:"妈妈", desc:"乐于在盟里照顾盟友们，行走的游戏攻略，从萌新带起一大批人"},
+  "MALO": {name:"吗喽", desc:"联盟里的乐子人，日子鸡飞狗跳，被连掏8次还在嘿嘿笑"},
+  "IDOT": {name:"全不知者", desc:"打熊怎么打？什么是兵工厂？国战怎么玩？官职为什么老有人插队？堡垒抢单撞啊？我怎么被踢了？"},
+  "DINER": {name:"食客", desc:"专注于吃瓜第一线，活动游戏随便玩但瓜一定要认认真真吃"},
+  "LIVER": {name:"肝者", desc:"一分不氪全靠肝，坚信肝也能闯出一片天"},
+  "PET": {name:"宠物", desc:"抱大腿粘大哥，大哥去哪我去哪，挨打有人罩"},
+  "REVN": {name:"复仇者", desc:"被掏一次记半年，连夜爆兵追着打，有仇必报"},
+  "FREE": {name:"白嫖人", desc:"一分不氪、一点不肝，领完奖励就下线，佛系到底"},
+  "JOKER": {name:"小丑", desc:"给cp冲了很多礼包结果发现自己只是鱼塘里的鱼"},
+  "ZSSZ": {name:"装死者", desc:"在外面惹事了回盟里就装死，等着大家擦屁股，万人嫌"},
+  "FISH-ER": {name:"钓鱼佬", desc:"唯爱钓鱼玩家，也指盟里到处钓鱼的人"},
+  "MAST-ER": {name:"主人", desc:"真正的大哥，一言不发的幕后黑手，小弟可以绕王城一圈"},
+  "SON": {name:"继承者", desc:"和氪佬搞好关系，继承大佬的号就可分币不氪成为人上人"},
+  "RAPPER": {name:"嘴强指挥", desc:"打字战术天花乱坠，一上战场全乱套，输了全是队友不听指挥"}
+};
+
+// 点击选项计分+跳转下一题
+const opts = document.querySelectorAll('.option');
+opts.forEach(o=>{
+  o.addEventListener('click',()=>{
+    let type = o.dataset.type;
+    score[type]++; // 对应类型加分
+    // 切换题目
+    let currentQ = o.closest('.question');
+    let nextQ = currentQ.nextElementSibling;
+    currentQ.classList.remove('active');
+    if(nextQ && nextQ.classList.contains('question')){
+      nextQ.classList.add('active');
+    }else{
+      // 所有题目答完，显示结果
+      showResult();
+    }
+  });
+});
+
+// 计算并显示结果（取分数最高的类型）
+function showResult(){
+  // 找出分数最高的缩写
+  let maxScore = 0;
+  let maxType = "";
+  for(let type in score){
+    if(score[type] > maxScore){
+      maxScore = score[type];
+      maxType = type;
+    }
+  }
+  // 显示结果（称号+描述）
+  document.querySelector('.result').style.display = 'block';
+  document.querySelector('.name').innerText = personality[maxType].name;
+  document.querySelector('.result .desc').innerText = personality[maxType].desc;
+  // 隐藏所有题目
+  document.querySelectorAll('.question').forEach(q=>q.style.display='none');
+}
+</script>
+</body>
+</html>
